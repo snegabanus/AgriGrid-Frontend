@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGrid Admin - System Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body data-mode="admin">
+
+    <div class="sidebar-overlay"></div>
+
+    <div id="app-wrapper">
+        <aside class="ag-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt text-warning me-2 fs-4"></i>
+                <h4 class="m-0 fw-bold">AdminGrid</h4>
+            </div>
+            <nav class="nav-menu" id="sidebar-nav"></nav>
+        </aside>
+
+        <main id="main-container">
+            <header class="ag-navbar">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-bars mobile-toggle"></i>
+                    <h5 class="m-0 text-muted" id="current-page-title">Admin Dashboard</h5>
+                </div>
+
+                <div class="user-controls d-flex align-items-center gap-4">
+                    <div class="user-profile d-flex align-items-center gap-2">
+                        <img src="https://ui-avatars.com/api/?name=Admin+Root&background=0277bd&color=fff"
+                            class="rounded-circle" width="35" alt="Admin">
+                        <div class="d-none d-sm-block">
+                            <div class="fw-bold fs-7">Super Admin</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Root Access</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body" id="content-area"></div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/navbar.js"></script>
+</body>
+
+</html>

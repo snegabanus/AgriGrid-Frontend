@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | AgriGrid</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-leaf text-warning"></i>
+            <span>AgriGrid</span>
+        </div>
+        <nav class="nav flex-column mt-4">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a class="nav-link" href="monitoring.html"><i class="fas fa-solar-panel"></i> Energy Monitoring</a>
+            <a class="nav-link" href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a>
+            <a class="nav-link active" href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a>
+            <a class="nav-link" href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            <a class="nav-link mt-5" href="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-bars toggle-btn" onclick="toggleSidebar()"></i>
+                <h4 class="m-0">Transaction History</h4>
+            </div>
+            <div class="user-profile d-flex align-items-center gap-3">
+                <div class="text-end d-none d-md-block">
+                    <div class="fw-bold">John Doe</div>
+                    <small class="text-muted">Green Valley Farm</small>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=2e7d32&color=fff" class="rounded-circle"
+                    width="40" alt="Profile">
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TX-1024</td>
+                            <td>2026-06-25</td>
+                            <td>Energy Share - Brook Side Estate</td>
+                            <td class="text-success">+$55.00</td>
+                            <td><span class="badge bg-success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TX-1025</td>
+                            <td>2026-06-24</td>
+                            <td>Energy Share - Hilltop Farm</td>
+                            <td class="text-success">+$42.00</td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

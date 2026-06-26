@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgriGrid Platform</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        .sim-node {
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border: 2px solid #eee;
+            transition: var(--transition);
+        }
+
+        .sim-node.active {
+            border-color: var(--primary-color);
+            background: #f1f8e9;
+        }
+
+        .flow-line {
+            height: 4px;
+            background: #eee;
+            position: relative;
+            flex-grow: 1;
+            margin: 0 10px;
+        }
+
+        .flow-line::after {
+            content: '';
+            position: absolute;
+            height: 10px;
+            width: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            top: -3px;
+            animation: flow 2s infinite linear;
+        }
+
+        @keyframes flow {
+            from {
+                left: 0;
+            }
+
+            to {
+                left: 100%;
+            }
+        }
+
+        .reading-badge {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <div id="app-wrapper">
+        <aside class="ag-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-leaf text-warning me-2 fs-4"></i>
+                <h4 class="m-0 fw-bold">AgriGrid</h4>
+            </div>
+            <nav class="nav-menu" id="sidebar-nav"></nav>
+        </aside>
+
+        <main id="main-container">
+            <header class="ag-navbar">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-bars mobile-toggle"></i>
+                    <h5 class="m-0 text-muted" id="current-page-title">Dashboard</h5>
+                </div>
+
+                <div class="user-controls d-flex align-items-center gap-4">
+                    <div class="user-profile d-flex align-items-center gap-2">
+                        <img src="https://ui-avatars.com/api/?name=Agri+User&background=2e7d32&color=fff"
+                            class="rounded-circle" width="35" alt="User">
+                        <div class="d-none d-sm-block">
+                            <div class="fw-bold fs-7">John Doe</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Premium Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body" id="content-area"></div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/navbar.js"></script>
+    <script>
+        AgriGridApp.menus.user = [
+            { id: 'dashboard', label: 'Dashboard', icon: 'fas fa-th-large', link: '#dashboard' },
+            { id: 'monitoring', label: 'Energy Monitoring', icon: 'fas fa-solar-panel', link: '#monitoring' },
+            { id: 'analytics', label: 'Analytics', icon: 'fas fa-chart-line', link: '#analytics' },
+            { id: 'simulation', label: 'Real-Time Simulation', icon: 'fas fa-microchip', link: '#simulation' },
+            { id: 'demo', label: 'About Project', icon: 'fas fa-info-circle', link: '#demo' },
+            { id: 'future', label: 'Future Scope', icon: 'fas fa-rocket', link: '#future' },
+            { id: 'logout', label: 'Logout', icon: 'fas fa-sign-out-alt', link: 'index.html' }
+        ];
+
+        AgriGridApp.pages.simulation = `
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Real-Time Hardware Simulation</h2>
+                <span class="badge bg-danger pulse">LIVE SIMULATION ACTIVE</span>
+            </div>
+            
+            <div class="ag-card mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-4">
+                    <div class="sim-node active">
+                        <i class="fas fa-solar-panel fs-2 text-warning"></i>
+                        <div class="mt-2 fw-bold">Solar Panel</div>
+                    </div>
+                    <div class="flow-line"></div>
+                    <div class="sim-node active">
+                        <i class="fas fa-microchip fs-2 text-primary"></i>
+                        <div class="mt-2 fw-bold">Arduino / ESP32</div>
+                    </div>
+                    <div class="flow-line"></div>
+                    <div class="sim-node active">
+                        <i class="fas fa-wifi fs-2 text-info"></i>
+                        <div class="mt-2 fw-bold">IoT Gateway</div>
+                    </div>
+                    <div class="flow-line"></div>
+                    <div class="sim-node active">
+                        <i class="fas fa-database fs-2 text-secondary"></i>
+                        <div class="mt-2 fw-bold">MySQL DB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="ag-card text-center">
+                        <div class="text-muted small">Input Voltage</div>
+                        <div class="reading-badge mt-2" id="sim-voltage">230.5V</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ag-card text-center">
+                        <div class="text-muted small">Current Flow</div>
+                        <div class="reading-badge mt-2 text-primary" id="sim-current">4.82A</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ag-card text-center">
+                        <div class="text-muted small">Power Output</div>
+                        <div class="reading-badge mt-2 text-success" id="sim-power">1110.4W</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ag-card mt-4">
+                <h5>Technical Workflow</h5>
+                <p class="text-muted">In the hardware version, the Arduino reads analog values from CT/Voltage sensors. The ESP32 sends this data via HTTP POST to the Java Backend, which stores it using JDBC and refreshes this dashboard via AJAX.</p>
+            </div>
+        `;
+
+        AgriGridApp.pages.demo = `
+            <h2>Project Overview & Architecture</h2>
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="ag-card h-100">
+                        <h5>System Architecture</h5>
+                        <p class="small text-muted">Modular 3-tier architecture ensures scalability.</p>
+                        <div class="bg-light p-3 rounded-3 text-center">
+                            <img src="images/architecture.png" class="img-fluid rounded-3" style="max-height: 250px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="ag-card h-100">
+                        <h5>Demo Workflow</h5>
+                        <img src="images/hero.png" class="img-fluid rounded-3 mb-3" style="max-height: 150px; width: 100%; object-fit: cover;">
+                        <ol class="small text-muted">
+                            <li>Registration & Login.</li>
+                            <li>Daily energy production logging.</li>
+                            <li>Automated Surplus calculation.</li>
+                            <li>P2P Sharing marketplace interaction.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        AgriGridApp.pages.future = `
+            <h2>Future Scope: Hardware Roadmap</h2>
+            <div class="ag-card">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <h5>IoT Hardware Integration</h5>
+                        <p class="text-muted">Phase 2 involves deploying ZMPT101B and ACS712 sensors for fully automated data ingestion.</p>
+                    </div>
+                    <div class="col-md-5 text-center">
+                        <img src="images/simulation.png" class="img-fluid rounded-3 shadow-lg" style="max-height: 250px;">
+                    </div>
+                </div>
+            </div>
+        `;
+
+        AgriGridApp.pages.monitoring = `
+            <h2>Energy Monitoring</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="ag-card">
+                        <table class="table">
+                            <thead><tr><th>Date</th><th>Gen (kWh)</th><th>Con (kWh)</th></tr></thead>
+                            <tbody>
+                                <tr><td>2026-06-25</td><td>12.5</td><td>8.2</td></tr>
+                                <tr><td>2026-06-24</td><td>14.0</td><td>7.5</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ag-card p-0 overflow-hidden">
+                        <img src="images/monitoring.png" class="img-fluid">
+                        <div class="p-3"><h6>Live Sync Active</h6></div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        AgriGridApp.pages.analytics = `
+            <h2>Performance Analytics</h2>
+            <div class="row">
+                <div class="col-md-8"><div class="ag-card"><canvas id="analyticsChart" height="300"></canvas></div></div>
+                <div class="col-md-4">
+                    <div class="ag-card bg-light">
+                        <img src="images/problem.png" class="img-fluid rounded-3 mb-3">
+                        <h6>Efficiency Check</h6>
+                        <p class="small text-muted">Optimize your solar panel angles for better ROI.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        AgriGridApp.pages.dashboard = `
+            <h2>Farmer Overview</h2>
+            <div class="row mt-4">
+                <div class="col-md-3"><div class="ag-card bg-primary text-white text-center"><h5>Generated</h5><h3>1.2k</h3></div></div>
+                <div class="col-md-3"><div class="ag-card bg-success text-white text-center"><h5>Surplus</h5><h3>450</h3></div></div>
+                <div class="col-md-3"><div class="ag-card bg-warning text-dark text-center"><h5>Shares</h5><h3>12</h3></div></div>
+                <div class="col-md-3"><div class="ag-card bg-info text-white text-center"><h5>Revenue</h5><h3>$1.2k</h3></div></div>
+            </div>
+            <div class="ag-card mt-4"><canvas id="dashboardChart" height="250"></canvas></div>
+        `;
+
+        setInterval(() => {
+            if (document.getElementById('sim-voltage')) {
+                document.getElementById('sim-voltage').innerText = (220 + Math.random() * 10).toFixed(1) + 'V';
+                document.getElementById('sim-current').innerText = (4 + Math.random() * 2).toFixed(2) + 'A';
+                document.getElementById('sim-power').innerText = (230 * 4.8).toFixed(1) + 'W';
+            }
+        }, 1500);
+
+        AgriGridApp.init('user');
+    </script>
+</body>
+
+</html>

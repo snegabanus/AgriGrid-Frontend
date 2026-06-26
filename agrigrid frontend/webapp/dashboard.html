@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgriGrid</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-leaf text-warning"></i>
+            <span>AgriGrid</span>
+        </div>
+        <nav class="nav flex-column mt-4">
+            <a class="nav-link active" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a class="nav-link" href="monitoring.html"><i class="fas fa-solar-panel"></i> Energy Monitoring</a>
+            <a class="nav-link" href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a>
+            <a class="nav-link" href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a>
+            <a class="nav-link" href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            <a class="nav-link mt-5" href="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-bars toggle-btn" onclick="toggleSidebar()"></i>
+                <h4 class="m-0">Farmer Dashboard</h4>
+            </div>
+            <div class="user-profile d-flex align-items-center gap-3">
+                <div class="text-end d-none d-md-block">
+                    <div class="fw-bold">User Profile</div>
+                    <small class="text-muted">Green Valley Farm</small>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=2e7d32&color=fff" class="rounded-circle"
+                    width="40" alt="Profile">
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Stats Cards -->
+            <div class="col-md-3 mb-4">
+                <div class="card p-3">
+                    <div class="stat-card-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-value">1,250 kWh</div>
+                    <div class="stat-label">Total Generated</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card p-3">
+                    <div class="stat-card-icon text-danger" style="background: rgba(220, 53, 69, 0.1);"><i
+                            class="fas fa-plug"></i></div>
+                    <div class="stat-value">840 kWh</div>
+                    <div class="stat-label">Total Consumed</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card p-3">
+                    <div class="stat-card-icon text-info" style="background: rgba(13, 202, 240, 0.1);"><i
+                            class="fas fa-battery-three-quarters"></i></div>
+                    <div class="stat-value">410 kWh</div>
+                    <div class="stat-label">Surplus Energy</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card p-3">
+                    <div class="stat-card-icon text-warning" style="background: rgba(255, 193, 7, 0.1);"><i
+                            class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-value">$2,450</div>
+                    <div class="stat-label">Revenue Earned</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Charts -->
+            <div class="col-md-8 mb-4">
+                <div class="card p-4">
+                    <h5 class="mb-4">Energy Generation Trends</h5>
+                    <canvas id="energyChart" height="280"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card p-4">
+                    <h5 class="mb-4">Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="location.href='monitoring.html'"><i
+                                class="fas fa-plus me-2"></i> Log Daily Record</button>
+                        <button class="btn btn-outline-success" onclick="location.href='marketplace.html'"><i
+                                class="fas fa-share-alt me-2"></i> Post Surplus Energy</button>
+                        <button class="btn btn-outline-info" onclick="location.href='transactions.html'"><i
+                                class="fas fa-history me-2"></i> View Transactions</button>
+                    </div>
+                    <hr>
+                    <h6>Recent Activity</h6>
+                    <small class="text-muted mt-2 d-block"><i class="fas fa-circle text-success me-2"
+                            style="font-size: 8px;"></i> Shared 10kWh with Brook Farm</small>
+                    <small class="text-muted mt-2 d-block"><i class="fas fa-circle text-info me-2"
+                            style="font-size: 8px;"></i> System generated 45kWh today</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        const ctx = document.getElementById('energyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Generated (kWh)',
+                    data: [65, 59, 80, 81, 56, 55, 40],
+                    borderColor: '#2e7d32',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(46, 125, 50, 0.1)'
+                }, {
+                    label: 'Consumed (kWh)',
+                    data: [45, 48, 40, 50, 45, 40, 35],
+                    borderColor: '#0277bd',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

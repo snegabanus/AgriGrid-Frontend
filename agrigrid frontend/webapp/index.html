@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGrid | Smart Solar Energy Sharing</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #1b5e20 0%, #0277bd 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 100px 0;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(46, 125, 50, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .workflow-step {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .workflow-step:not(:last-child)::after {
+            content: "\f061";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ddd;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 991px) {
+            .workflow-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Landing Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success fs-3" href="#">
+                <i class="fas fa-leaf me-2"></i>AgriGrid
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#problem">Problem</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#simulation">IoT Simulation</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#future">Future Scope</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="app.html" class="btn btn-primary rounded-pill px-4">Launch Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="badge bg-warning text-dark mb-3 rounded-pill px-3">Future IoT Ready</span>
+                    <h1 class="display-3 fw-bold mb-4">Smart Solar Sharing for Modern Farmers</h1>
+                    <p class="lead mb-5 opacity-75">AgriGrid empowers rural communities to share surplus solar energy,
+                        monitor consumption in real-time, and boost agricultural sustainability using IoT technology.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="app.html" class="btn btn-light btn-lg rounded-pill px-5">Get Started</a>
+                        <a href="#about" class="btn btn-outline-light btn-lg rounded-pill px-5">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center" data-aos="zoom-in">
+                    <img src="images/hero.png" class="img-fluid rounded-4 shadow-lg" alt="Solar AgriGrid Platform">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="py-100">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Platform Features</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card text-center">
+                        <img src="images/monitoring.png" class="img-fluid mb-4 rounded-3" style="max-height: 120px;"
+                            alt="Monitoring">
+                        <h4>Real-Time Monitoring</h4>
+                        <p class="text-muted">Visualize daily, weekly, and monthly energy generation with professional
+                            Chart.js integration.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card text-center">
+                        <div class="ag-card p-0 overflow-hidden">
+                            <img src="images/sharing.png" class="img-fluid w-100"
+                                style="max-height: 200px; object-fit: cover;">
+                            <div class="p-4">
+                                <h4>P2P Energy Sharing</h4>
+                                <p class="text-muted">Marketplace listings for surplus energy. Share your power with the
+                                    community and earn rewards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card text-center">
+                        <img src="images/simulation.png" class="img-fluid mb-4 rounded-3" style="max-height: 120px;"
+                            alt="IoT">
+                        <h4>IoT Integration</h4>
+                        <p class="text-muted">Built to accommodate Arduino & ESP32 telemetry for automated data logging
+                            in future versions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-100 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="fw-bold mb-4">The Problem Statement</h2>
+                    <p class="text-muted lead">Farmers often produce surplus solar energy that goes to waste because
+                        they lack a platform to track usage or share it within their community. Manual logging is
+                        inefficient, and energy grid costs remain high for small-scale farmers.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> High operational energy
+                            costs.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Waste of surplus
+                            renewable energy.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Lack of real-time data
+                            visualization.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="images/problem.png" class="img-fluid rounded-4 mb-4 shadow-sm" alt="Energy Waste Problem">
+                    <div class="p-4 bg-white rounded-4 shadow-sm mt-n4 position-relative">
+                        <h4 class="mb-4">AgriGrid Solution</h4>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="bg-success-subtle p-3 rounded-3 text-success"><i
+                                    class="fas fa-solar-panel fs-2"></i></div>
+                            <div>
+                                <h6>Digital Twin Framework</h6>
+                                <p class="small text-muted mb-0">A software prototype simulating the real physical solar
+                                    grid.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-blue-subtle p-3 rounded-3 text-primary"
+                                style="background: rgba(13, 110, 253, 0.1);"><i class="fas fa-database fs-2"></i></div>
+                            <div>
+                                <h6>Centralized Repository</h6>
+                                <p class="small text-muted mb-0">Secure MySQL database for persistent energy records and
+                                    history.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="py-100 bg-white">
+        <div class="container text-center">
+            <h2 class="section-title">System Workflow</h2>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <img src="images/monitoring.png" class="img-fluid rounded-circle mb-3 shadow-sm"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                    <h5>1. Data Collection</h5>
+                    <p class="small text-muted">IOT sensors collect real-time voltage and current.</p>
+                </div>
+                <div class="col-md-4">
+                    <img src="images/simulation.png" class="img-fluid rounded-circle mb-3 shadow-sm"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                    <h5>2. Data Transmission</h5>
+                    <p class="small text-muted">ESP32 sends encrypted data to Java Backend.</p>
+                </div>
+                <div class="col-md-4">
+                    <img src="images/hero.png" class="img-fluid rounded-circle mb-3 shadow-sm"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                    <h5>3. Visualization</h5>
+                    <p class="small text-muted">Analytics are displayed on your Smart Dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="simulation" class="py-100 text-center">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Digital IoT Simulation</h2>
+            <p class="mb-5 lead text-muted" data-aos="fade-up">How the prototype simulates future hardware
+                communication.</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="ag-card p-5" data-aos="zoom-in">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 workflow-step">
+                                <i class="fas fa-solar-panel fs-1 text-warning mb-3"></i>
+                                <h6>Solar Panel</h6>
+                            </div>
+                            <div class="col-md-2 workflow-step">
+                                <i class="fas fa-microchip fs-1 text-primary mb-3"></i>
+                                <h6>Arduino</h6>
+                            </div>
+                            <div class="col-md-2 workflow-step">
+                                <i class="fas fa-wifi fs-1 text-info mb-3"></i>
+                                <h6>NodeMCU</h6>
+                            </div>
+                            <div class="col-md-2 workflow-step">
+                                <i class="fas fa-database fs-1 text-secondary mb-3"></i>
+                                <h6>MySQL</h6>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="bg-success text-white p-3 rounded-4">
+                                    <i class="fas fa-desktop fs-2 mb-2"></i>
+                                    <h6>AgriGrid Dashboard</h6>
+                                    <small>Real-time Visualization</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container text-center">
+            <h4 class="fw-bold mb-4"><i class="fas fa-leaf text-success me-2"></i>AgriGrid Project</h4>
+            <p class="text-muted mb-5">Final Year IT Placement Project | 2026 Batch</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="text-white"><i class="fab fa-github fs-4"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin fs-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+
+</html>

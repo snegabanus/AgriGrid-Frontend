@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Monitoring | AgriGrid</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-leaf text-warning"></i>
+            <span>AgriGrid</span>
+        </div>
+        <nav class="nav flex-column mt-4">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a class="nav-link active" href="monitoring.html"><i class="fas fa-solar-panel"></i> Energy Monitoring</a>
+            <a class="nav-link" href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a>
+            <a class="nav-link" href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a>
+            <a class="nav-link" href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            <a class="nav-link mt-5" href="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-bars toggle-btn" onclick="toggleSidebar()"></i>
+                <h4 class="m-0">Energy Monitoring</h4>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRecordModal">
+                <i class="fas fa-plus me-2"></i> Add Record
+            </button>
+        </div>
+
+        <div class="card p-4">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Generated (kWh)</th>
+                            <th>Consumed (kWh)</th>
+                            <th>Surplus (kWh)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-06-25</td>
+                            <td>45.50</td>
+                            <td>30.20</td>
+                            <td>15.30</td>
+                            <td><span class="badge bg-success">Recorded</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2026-06-24</td>
+                            <td>42.00</td>
+                            <td>35.00</td>
+                            <td>7.00</td>
+                            <td><span class="badge bg-success">Recorded</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Record Modal -->
+    <div class="modal fade" id="addRecordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Log Energy Consumption</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="AddRecordServlet" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" name="record_date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Energy Generated (kWh)</label>
+                            <input type="number" step="0.01" name="generated" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Energy Consumed (kWh)</label>
+                            <input type="number" step="0.01" name="consumed" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Save Record</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
